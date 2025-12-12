@@ -1,0 +1,30 @@
+server:
+  port: 8686
+
+spring:
+  #h2:
+    #console:
+      #path: /h2-console
+      #enabled: true
+
+  #datasource:
+    #url: jdbc:h2:mem:patient-db
+
+    #driverClassName: org.h2.Driver
+    #username: sa
+    #password:
+
+  #jpa:
+    #database-platform: org.hibernate.dialect.H2Dialect
+  datasource:
+    url: jdbc:mysql://localhost:3306/patient_db?createDatabaseIfNotExist=true
+
+    driverClassName: com.mysql.cj.jdbc.Driver
+    username: root
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.MariaDBDialect
+    show-sql: true
+    open-in-view: false

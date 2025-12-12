@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- 5)thymeleaf qui permet d'afficher les donnees d'un objet dans une vue--->
+<html lang="en" xmlns:th="http://www.thymeleaf.org"><!-- voici la syntax-->
+<head>
+    <meta charset="UTF-8">
+
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}"><!-- 1) ajouter le lien vers le fichier bootstrap.min.css-- toujours aller sur le site pour copier la ligne de code-->
+    <title>Patients</title>
+</head>
+<body>
+<div class="p-3 m-3">
+    <div class="card">
+        <div class="card-header">Liste de Patients</div>
+            <div class="card-body">
+                <form method="get" th:action="@{/index}">
+                    <label>keyword</label>
+                    <input type="text" name="keyword" th:value="${keyword}">
+                    <button class="btn btn-outline-info">Search</button>
+                </form>
+                <table class="table"> <!-- afficher la liste sous forme d'un tableau-->
+                    <tr>
+                        <th>id</th>
+                        <th>name</th>
+                         <th>surname</th>
+                        <th>birthDate</th>
+                        <th>sick</th>
+                        <th>Score</th>
+                    </tr>
+
+                    <tbody> <!-- afficher chaque patient dans une ligne du tableau en utisant thymeleaf-->
+                    <tr th:each="patient : ${listPatients}">
+                        <td th:text="${patient.id}"></td>
+                        <td th:text="${patient.name}"></td>
+                        <td th:text="${patient.surname}"></td>
+                        <td th:text="${patient.birthDate}"></td>
+                        <td th:text="${patient.sick}"></td>
+                        <td th:text="${patient.score}"></td>
+                        <td>
+                            <a onclick="return confirm('Are you sure you want to delete this patient?')" class="btn btn-danger"
+                               th:href="@{/deletePatient(id=${patient.id},keyword=${keyword},page=${currentPage})}">Delete</a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+                <ul>
+                    <li th:each="page,status : ${pages}">
+                        <a th:class="${status.index==currentPage?'btn btn-info m-1':'btn btn-outline-info m-1'}"
+                           th:href="@{/index(page=${status.index},keyword=${keyword})}"
+                           th:text="${status.index}"></a>
+                    </li>
+                </ul>
+            </div>
+
+    </div>
+</div>
+<h2>Liste de patients</h2>
+
+</body>
+</html>
